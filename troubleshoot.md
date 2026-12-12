@@ -14,6 +14,11 @@ Every problem hit while building or running PDF Markdown Cleaner, with cause and
 - **Cause:** Cause: wrapper scripts drifted from the CLI parser.
 - **Fix:** Fix: aligned wrappers to the real parser (`--language`, dropped `--min-confidence`); the thin lint workflow byte-compiles the package so wrapper/CLI drift is caught against the compiled parser.
 
+### 1.3 CI failed with `No module named pytest` after the requirements rewrite
+- **Problem:** `.github/workflows/ci.yml` went red with `/opt/hostedtoolcache/Python/3.12.16/x64/bin/python: No module named pytest` (run 48948534401) on the first push after entry 1.1.
+- **Cause:** the old UTF-16 `pip freeze` requirements.txt had silently been supplying pytest and ruff to CI; the slimmed UTF-8 file declares only runtime deps, and CI installed the project without its `dev` extra.
+- **Fix:** CI now installs `python -m pip install -e ".[dev]"` so pytest, pytest-cov and ruff come from the declared extra in `pyproject.toml`.
+
 ## 2. Dependencies
 
 ### 2.1 Committed `src/pdf_md_cleaner.egg-info/` build artefact
