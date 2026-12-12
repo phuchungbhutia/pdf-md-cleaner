@@ -24,8 +24,7 @@ python -m pdf_md_cleaner `
     "$InputFile" `
     --output "$OutputFile" `
     --dpi 300 `
-    --lang eng `
-    --min-confidence 70 `
+    --language eng `
     --report "$($OutputFile -replace '\.md$', '.report.json')"
 
 if ($LASTEXITCODE -ne 0) {

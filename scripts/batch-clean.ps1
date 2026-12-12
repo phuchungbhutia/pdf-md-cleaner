@@ -36,8 +36,7 @@ foreach ($file in $files) {
         "$($file.FullName)" `
         --output "$outputPath" `
         --dpi 300 `
-        --lang eng `
-        --min-confidence 70
+        --language eng `
 }
 
 Write-Host ""

@@ -44,3 +44,8 @@ input/*
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Build artifacts
+*.egg-info/
+build/
+dist/
